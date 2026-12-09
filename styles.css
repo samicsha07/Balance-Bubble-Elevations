@@ -950,6 +950,22 @@ kbd {
   margin-bottom: 8px;
 }
 
+.new-best-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  background: #fff2c6;
+  color: #a86200;
+  border: 1px solid #f4c150;
+}
+
+.new-best-pill.hidden {
+  display: none;
+}
+
 .gameover-badge {
   font-size: 40px;
   margin-bottom: 4px;

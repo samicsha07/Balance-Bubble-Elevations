@@ -900,10 +900,11 @@
         if (lvl.hasEnergyLimit && s.energy < 10 && stars === 3) stars = 2;
 
         this._saveStars(lvl.id, stars);
+        const isNewBest = this._saveBestScore(lvl.id, s.score);
         this.mode = "LEVEL_COMPLETE";
         s.mode = "LEVEL_COMPLETE";
         window.SoundFX.levelComplete();
-        this._showCompleteModal(stars);
+        this._showCompleteModal(stars, isNewBest);
       } else {
         // Spawn next object's bubble cleanly on its launch pad
         const nextObj = lvl.objects[s.currentObjectIndex];
@@ -919,7 +920,7 @@
       }
     }
 
-    _showCompleteModal(stars) {
+    _showCompleteModal(stars, isNewBest = false) {
       const s = this.state;
       const lvl = s.level;
       document.getElementById("complete-title").textContent =
@@ -931,6 +932,7 @@
       document.getElementById("complete-stars").textContent =
         "★".repeat(stars) + "☆".repeat(3 - stars);
       document.getElementById("complete-score").textContent = s.score;
+      document.getElementById("complete-new-best").classList.toggle("hidden", !isNewBest);
       document.getElementById("complete-integrity").textContent = `${s.impactsRemaining} / ${lvl.maxImpacts}`;
 
       const energyRow = document.getElementById("complete-energy-row");
