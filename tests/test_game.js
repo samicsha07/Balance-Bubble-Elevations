@@ -327,4 +327,17 @@ stepFrames(100);
 assert.strictEqual(game.mode, "GAME_OVER");
 assert.strictEqual(idMap.get("gameover-title").textContent, "Energy Exhausted!");
 
+// 7. Verify M mute shortcut, ARIA slider value, and best score persistence
+idMap.get("btn-gameover-menu").click();
+assert.strictEqual(game.mode, "MENU");
+assert(idMap.get("menu-best-1").textContent.startsWith("Best: "), "Menu should show Level 1 best score");
+assert(idMap.get("menu-best-2").textContent.startsWith("Best: "), "Menu should show Level 2 best score");
+
+idMap.get("btn-play").click();
+assert.strictEqual(idMap.get("elev-track").getAttribute("aria-valuenow"), "65", "Initial ARIA elevation value is 65");
+sandbox.window.dispatchEvent({ type: "keydown", key: "m" });
+assert.strictEqual(idMap.get("btn-mute").textContent, "🔇", "M key mutes sound");
+sandbox.window.dispatchEvent({ type: "keydown", key: "m" });
+assert.strictEqual(idMap.get("btn-mute").textContent, "🔊", "M key unmutes sound");
+
 console.log("ALL_GAME_TESTS_PASSED");
