@@ -79,6 +79,11 @@
         this._drawSteerGuide(ctx, state.steerTargetX, state.bubble.x, state.bubble.y, time);
       }
 
+      // Subtle directional indicator toward active target platform
+      if (currentObj && state.mode === "PLAYING") {
+        this._drawTargetDirection(ctx, state.bubble, currentObj.target, time);
+      }
+
       // Draw Bubble + Collectible Object (unless popped)
       if (state.mode === "POPPING") {
         this._drawPoppingBubble(ctx, state, time);
@@ -371,6 +376,33 @@
       this._roundRect(ctx, x, y, w, h, 11);
       ctx.stroke();
 
+      ctx.restore();
+    }
+
+    _drawTargetDirection(ctx, b, target, time) {
+      const tx = target.x + target.w / 2;
+      const ty = target.y + target.h / 2;
+      const dx = tx - b.x;
+      const dy = ty - b.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < b.radius + 55) return;
+
+      const ang = Math.atan2(dy, dx);
+      const orbit = b.radius + 14 + Math.sin(time * 4.5) * 2;
+      const px = b.x + Math.cos(ang) * orbit;
+      const py = b.y + Math.sin(ang) * orbit;
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(ang);
+      ctx.fillStyle = "rgba(47, 212, 156, 0.78)";
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.lineTo(-4, -4.5);
+      ctx.lineTo(-2, 0);
+      ctx.lineTo(-4, 4.5);
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
     }
 
