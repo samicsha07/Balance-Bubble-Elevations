@@ -224,6 +224,12 @@
           return;
         }
 
+        if (e.key === "m" || e.key === "M") {
+          const muted = window.SoundFX.toggleMute();
+          this.btnMute.textContent = muted ? "🔇" : "🔊";
+          return;
+        }
+
         if (e.key === " " || e.code === "Space") {
           this.activateStabilizer();
           return;
