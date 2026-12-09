@@ -1,5 +1,6 @@
 (function () {
   const STORAGE_KEY = "balance_bubble_elevations_stars_v1";
+  const SCORE_STORAGE_KEY = "balance_bubble_elevations_scores_v1";
 
   class BalanceBubbleGame {
     constructor() {
@@ -75,13 +76,45 @@
       this._refreshMenuStars();
     }
 
+    _loadBestScores() {
+      try {
+        return JSON.parse(localStorage.getItem(SCORE_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    _saveBestScore(levelId, score) {
+      let isNewBest = false;
+      try {
+        const data = this._loadBestScores();
+        const prev = data[levelId] || 0;
+        if (score > prev) {
+          data[levelId] = score;
+          localStorage.setItem(SCORE_STORAGE_KEY, JSON.stringify(data));
+          isNewBest = true;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      this._refreshMenuStars();
+      return isNewBest;
+    }
+
     _refreshMenuStars() {
       const saved = this._loadStars();
+      const scores = this._loadBestScores();
       [1, 2].forEach((lvl) => {
         const el = document.getElementById(`menu-stars-${lvl}`);
-        if (!el) return;
-        const count = saved[lvl] || 0;
-        el.textContent = "★".repeat(count) + "☆".repeat(3 - count);
+        if (el) {
+          const count = saved[lvl] || 0;
+          el.textContent = "★".repeat(count) + "☆".repeat(3 - count);
+        }
+        const bestEl = document.getElementById(`menu-best-${lvl}`);
+        if (bestEl) {
+          const best = scores[lvl] || 0;
+          bestEl.textContent = best > 0 ? `Best: ${best}` : "Best: —";
+        }
       });
     }
 
