@@ -1,0 +1,11 @@
+{
+  "name": "balance-bubble-elevations",
+  "version": "1.0.0",
+  "description": "2D physics-based adventure puzzle game built with HTML5 Canvas, CSS, and vanilla JavaScript.",
+  "private": true,
+  "scripts": {
+    "test": "node --check js/audio.js && node --check js/levels.js && node --check js/renderer.js && node --check js/game.js && node tests/test_game.js"
+  },
+  "author": "samicsha07",
+  "license": "MIT"
+}
