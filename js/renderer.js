@@ -83,6 +83,9 @@
       if (state.mode === "POPPING") {
         this._drawPoppingBubble(ctx, state, time);
       } else if (state.mode !== "LEVEL_COMPLETE") {
+        if (state.allBalanced && state.bubble.vy < -15) {
+          this._drawRisingTrail(ctx, state.bubble, time);
+        }
         this._drawBubble(ctx, state, currentObj, time);
       }
 
@@ -387,6 +390,20 @@
       ctx.beginPath();
       ctx.arc(targetX, by, r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+    }
+
+    _drawRisingTrail(ctx, b, time) {
+      ctx.save();
+      for (let i = 1; i <= 3; i++) {
+        const offset = ((time * 36 + i * 11) % 30) + b.radius * 0.8;
+        const alpha = Math.max(0, 0.48 - i * 0.12);
+        const rx = Math.sin(time * 5 + i * 2) * 8;
+        ctx.fillStyle = `rgba(120, 230, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(b.x + rx, b.y + offset, 5 - i, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
