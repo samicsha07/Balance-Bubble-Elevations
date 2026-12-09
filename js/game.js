@@ -1010,6 +1010,7 @@
       this.hudElevCtrlVal.textContent = `${elevVal}%`;
       this.elevFill.style.width = `${elevVal}%`;
       this.elevThumb.style.left = `${elevVal}%`;
+      this.elevTrack.setAttribute("aria-valuenow", String(elevVal));
 
       // Stabilizer button state
       if (s.stabilizerTimer > 0) {
