@@ -195,6 +195,12 @@
         this._setElevationFromPointer(e);
       });
 
+      this.elevTrack.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        this.draggingElev = true;
+        this._setElevationFromPointer(e);
+      }, { passive: false });
+
       this.btnStabilize.addEventListener("click", () => {
         this.activateStabilizer();
       });
@@ -256,16 +262,22 @@
         this.keys[e.key] = false;
       });
 
-      // Canvas click to guide bubble horizontally
-      this.canvas.addEventListener("mousedown", (e) => {
+      // Canvas click / touch to guide bubble horizontally
+      const steerFromEvent = (e) => {
         if (this.mode !== "PLAYING") return;
         const rect = this.canvas.getBoundingClientRect();
         const scaleX = this.canvas.width / rect.width;
-        const x = (e.clientX - rect.left) * scaleX;
+        const x = (this._getClientX(e) - rect.left) * scaleX;
         this.state.steerTargetX = Math.max(45, Math.min(this.canvas.width - 45, x));
-      });
+      };
 
-      window.addEventListener("mousemove", (e) => {
+      this.canvas.addEventListener("mousedown", steerFromEvent);
+      this.canvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        steerFromEvent(e);
+      }, { passive: false });
+
+      const onMove = (e) => {
         if (this.mode !== "PLAYING") return;
         if (this.draggingMeterIndex !== null) {
           this._setMeterFromPointer(this.draggingMeterIndex, e);
@@ -273,12 +285,18 @@
         if (this.draggingElev) {
           this._setElevationFromPointer(e);
         }
-      });
+      };
 
-      window.addEventListener("mouseup", () => {
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("touchmove", onMove, { passive: true });
+
+      const onEnd = () => {
         this.draggingMeterIndex = null;
         this.draggingElev = false;
-      });
+      };
+
+      window.addEventListener("mouseup", onEnd);
+      window.addEventListener("touchend", onEnd);
     }
 
     goToMenu() {
@@ -434,6 +452,15 @@
           this._renderMeterCardsSelection();
         });
 
+        track.addEventListener("touchstart", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          this.state.selectedMeter = idx;
+          this.draggingMeterIndex = idx;
+          this._setMeterFromPointer(idx, e, true);
+          this._renderMeterCardsSelection();
+        }, { passive: false });
+
         this.metersContainer.appendChild(card);
         this.meterElements.push({ card, track, needle, statusText });
       });
@@ -460,11 +487,17 @@
       }
     }
 
+    _getClientX(e) {
+      if (e.touches && e.touches.length > 0) return e.touches[0].clientX;
+      if (e.changedTouches && e.changedTouches.length > 0) return e.changedTouches[0].clientX;
+      return e.clientX;
+    }
+
     _setMeterFromPointer(idx, e, isClick = false) {
       if (this.mode !== "PLAYING") return;
       const track = this.meterElements[idx].track;
       const rect = track.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const pct = Math.max(0, Math.min(100, ((this._getClientX(e) - rect.left) / rect.width) * 100));
       const meter = this.state.meters[idx];
       const delta = pct - meter.value;
       if (Math.abs(delta) < 0.2) return;
@@ -489,7 +522,7 @@
     _setElevationFromPointer(e) {
       if (this.mode !== "PLAYING") return;
       const rect = this.elevTrack.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const pct = Math.max(0, Math.min(100, ((this._getClientX(e) - rect.left) / rect.width) * 100));
       this.state.elevationControl = Math.round(pct);
     }
 
