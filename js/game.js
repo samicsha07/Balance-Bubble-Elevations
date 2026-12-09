@@ -401,6 +401,7 @@
       this._buildImpactPips();
       this._updateTutorialToast();
       this._syncHUD();
+      window.SoundFX.levelStart();
     }
 
     _updateTutorialToast() {
@@ -1044,7 +1045,7 @@
         this.hudSyncBadge.textContent = "BALANCED";
         this.hudSyncBadge.classList.add("balanced");
       } else {
-        this.hudBalanceStatus.textContent = "Adjust meters into green safe zones to rise";
+        this.hudBalanceStatus.textContent = lvl.hint || "Adjust meters into green safe zones to rise";
         this.hudSyncBadge.textContent = "UNBALANCED";
         this.hudSyncBadge.classList.remove("balanced");
       }
