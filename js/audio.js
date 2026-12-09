@@ -56,6 +56,11 @@
       this._tone({ freq: 520, endFreq: 680, duration: 0.06, type: "triangle", gain: 0.08 });
     }
 
+    levelStart() {
+      this._tone({ freq: 440, endFreq: 554.37, duration: 0.14, type: "sine", gain: 0.09, delay: 0 });
+      this._tone({ freq: 554.37, endFreq: 659.25, duration: 0.16, type: "sine", gain: 0.09, delay: 0.06 });
+    }
+
     balanceSafe() {
       this._tone({ freq: 587.33, endFreq: 880, duration: 0.14, type: "sine", gain: 0.09 });
     }
