@@ -808,6 +808,12 @@ kbd {
   filter: grayscale(0.25);
 }
 
+.btn-stabilize.active-pulse {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 4px rgba(47, 212, 156, 0.35), 0 8px 22px rgba(47, 212, 156, 0.45);
+}
+
 .stab-title {
   font-size: 13px;
   font-weight: 900;

@@ -1087,6 +1087,7 @@
       this.elevTrack.setAttribute("aria-valuenow", String(elevVal));
 
       // Stabilizer button state
+      this.btnStabilize.classList.toggle("active-pulse", s.stabilizerTimer > 0);
       if (s.stabilizerTimer > 0) {
         this.btnStabilize.disabled = true;
         this.hudStabSub.textContent = `Stabilizing... ${s.stabilizerTimer.toFixed(1)}s`;
